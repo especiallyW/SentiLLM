@@ -1,0 +1,52 @@
+# Model architecture configuration
+model:
+  method: "abstract"
+  llm_path: "playground/checkpoints/internlm2_5-1_8b"    # Path to pre-trained LLM weights
+  temporal_d_model: 256                              # Hidden dimension for temporal encoder
+  temporal_heads: 8                                  # Number of attention heads (Temporal)
+  temporal_layers: 2                                 # Number of transformer layers (Temporal)
+  state_heads: 4
+  state_layers: 1
+  num_labels: 1                                      # Output dimension (1 for regression)
+  prepend_modality_tokens: false                     # Whether to prepend or append modality tokens
+  use_classification_token: true                     # Use [CLS] token for final prediction
+  freeze_llm_model: true                             # Freeze LLM backbone parameters
+  use_tasq: false                                     # Enable Text-Anchored State Query (TASQ)
+
+# Dataset configuration
+data:
+  data_name: "MOSI"                                  # Dataset name
+  root_path: "playground/data/MOSI"                  # Root directory for data files
+
+# Training hyperparameters and strategies
+training:
+  target: "l1"                                       # Optimization objective (e.g., l1, cross_entropy)
+  sp_k: 0.6                                          # Target sparsity ratio for salience selection
+  loss_weight:
+    sp: 1.0                                          # Coefficient for sparsity loss
+    cls: 1.0                                         # Coefficient for regression/classification loss
+
+  batch_size: 16                                     # Training batch size
+  eval_batch_size: 64                                # Inference batch size
+  eval_strategy: "epoch"                             # Evaluation frequency (steps/epoch)
+  save_strategy: "epoch"                             # Checkpoint saving frequency
+  save_total_limit: 2                                # Max checkpoints to keep
+  logging_steps: 40                                  # Log metrics every N steps
+  load_best_model_at_end: true                       # Load the best checkpoint after training
+  metric_for_best_model: "eval_MAE"                  # Metric for model selection
+  greater_is_better: false                           # False for error metrics (MAE/Loss)
+
+  output_dir: "output/abstract_v12/mosi/ablation/internlm2_5-1_8b"
+
+  max_grad_norm: 1.0                                 # Gradient clipping threshold
+  num_epochs: 50                                     # Total training epochs
+  learning_rate_map: # Component-specific learning rates
+    llm_model: 5e-5
+    audio_abstr: 5e-4
+    video_abstr: 5e-4
+    others: 1e-3
+  fp16: true                                         # Enable mixed-precision training
+  warmup_ratio: 0.10                                 # Ratio of warmup steps
+  weight_decay: 0.01                                 # L2 regularization factor
+  gradient_accumulation: 2                           # Gradient accumulation steps
+  seed: 42                                           # Random seed for reproducibility
