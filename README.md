@@ -1,6 +1,6 @@
 ## SentiLLM
 
-> **The Official Implementation of "SentiLLM: A Multimodal Sentiment Analysis Framework via Semantic-Aligned Structured Abstraction."**
+> **The Official Implementation of "SentiLLM: A Multimodal Sentiment Analysis Framework via Semantic-Aligned Structured Abstraction." SentiLLM is accepted by ACM MM 2026!**
 
 
 ## 📖 Overview
@@ -78,7 +78,13 @@ python main.py --config configs/finetune_mosi_internlm25.yaml
 If you find our work or code useful for your research, please consider citing:
 
 ```bibtex
-
+@article{Chen2026SemanticAlignedSA,
+  title={Semantic-Aligned Structural Abstraction for Multimodal Sentiment Analysis},
+  author={Wei Chen and Jun-Kai Li and Tong-Guan Wang and Hui Liu and Fei-Yue Xue and Chuan-Xiang Ma and Ying Sha},
+  journal={Proceedings of the 34th ACM International Conference on Multimedia},
+  year={2026},
+  url={https://api.semanticscholar.org/CorpusID:290690545}
+}
 ```
 
 ## 📧 Contact
